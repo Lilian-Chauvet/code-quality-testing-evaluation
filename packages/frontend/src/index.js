@@ -6,10 +6,6 @@ import moment from 'moment';
 import 'moment/locale/fr';
 import 'moment/locale/es';
 import 'moment/locale/de';
-<<<<<<< HEAD
-
-=======
->>>>>>> develop
 
 window._ = _;
 window.moment = moment;

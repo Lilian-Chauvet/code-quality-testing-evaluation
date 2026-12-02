@@ -52,35 +52,6 @@ return (
       </div>
     )}
 
-<<<<<<< HEAD
-      <form onSubmit={handleSubmit} className="flex flex-col gap-[15px]">
-        <input
-          type="text"
-          placeholder="Username"
-          value={username}
-          onChange={e => setUsername(e.target.value)}
-          className="p-2 rounded border border-gray-300"
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-          className="p-2 rounded border border-gray-300"
-        />
-        <button
-          type="submit"
-          className="p-2.5 bg-green-500 text-white border-0 rounded cursor-pointer"
-        >
-          Login
-        </button>
-      </form>
-      <p className="text-center mt-5">
-        Don`&apos;`t have an account? <Link to="/register">Register</Link>
-      </p>
-    </div>
-  );
-=======
     <form
       onSubmit={handleSubmit}
       style={{
@@ -138,7 +109,6 @@ return (
     </p>
   </div>
 );
->>>>>>> develop
 };
 
 export default Login;
