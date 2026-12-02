@@ -52,7 +52,7 @@ const Login = ({ onLogin }) => {
         </button>
       </form>
       <p className="text-center mt-5">
-        Don't have an account? <Link to="/register">Register</Link>
+        Don`&apos;`t have an account? <Link to="/register">Register</Link>
       </p>
     </div>
   );
