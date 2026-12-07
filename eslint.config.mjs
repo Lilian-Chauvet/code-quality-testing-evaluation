@@ -1,10 +1,27 @@
-import pluginJs from '@eslint/js';
-import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
-import globals from 'globals';
+import js from "@eslint/js";
+import globals from "globals";
+import pluginReact from "eslint-plugin-react";
+
+const cleanBrowserGlobals = Object.fromEntries(
+  Object.entries(globals.browser).map(([key, value]) => [key.trim(), value])
+);
 
 export default [
-  { ignores: ['node_modules/**'] },
-  { languageOptions: { globals: { ...globals.node } } },
-  pluginJs.configs.recommended,
-  eslintPluginPrettierRecommended
+  {
+    files: ["**/*.{js,mjs,cjs,jsx}"],
+    plugins: { js },
+    languageOptions: {
+      globals: { ...cleanBrowserGlobals, ...globals.node },
+    },
+  },
+  pluginReact.configs.flat.recommended,
+  {
+    settings: {
+      react: { version: "detect" },
+    },
+    rules: {
+      "react/prop-types": "off",
+      "react/no-unescaped-entities": "off",
+    },
+  },
 ];
