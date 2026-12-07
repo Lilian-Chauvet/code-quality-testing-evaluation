@@ -10,7 +10,7 @@
     "format": "prettier --write .",
     "start": "concurrently \"npm run start --workspace=backend\" \"npm run start --workspace=frontend\"",
     "dev": "concurrently \"npm run dev --workspace=backend\" \"npm run start --workspace=frontend\"",
-    "test": "npm run test --workspaces --if-present",
+    "test": "npm run test --workspaces",
     "lint": "npm run lint --workspaces --if-present",
     "prepare": "husky"
   },
