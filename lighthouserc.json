@@ -5,7 +5,12 @@
         "preset": "desktop"
       },
       "startServerCommand": "npm run dev",
-      "url": ["http://localhost:3000/products", "http://localhost:3000/login", "http://localhost:3000/add-product"]
+      "url": [
+        "http://localhost:3000/products",
+        "http://localhost:3000/login",
+        "http://localhost:3000/add-product",
+        "http://localhost:3000/register"
+      ]
     },
     "assert": {
       "assertions": {

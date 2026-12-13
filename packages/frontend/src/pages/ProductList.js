@@ -218,7 +218,7 @@ const ProductList = () => {
             <p
               style={{
                 margin: '5px 0',
-                color: product.stock > 0 ? '#4CAF50' : '#f44336',
+                color: product.stock > 0 ? '#38843B' : '#EA1A0B',
               }}
             >
               Stock: {product.stock}
