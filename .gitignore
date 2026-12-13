@@ -3,3 +3,7 @@ node_modules
 coverage/
 .lighthouseci/
 lighthouse_report/
+# env
+.env
+!.env.example
+dist/
