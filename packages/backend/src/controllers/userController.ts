@@ -33,6 +33,10 @@ export const registerUser = (req: Request<object, unknown, RegisterBody>, res: R
     [username, hashedPassword, firstname, lastname],
     function (this: RunResult, err: Error | null) {
       if (err) {
+        if ((err as Error & { code?: string }).code === 'SQLITE_CONSTRAINT') {
+          res.status(409).json({ error: 'Username already taken' });
+          return;
+        }
         console.error(err);
         res.status(500).json({ error: 'Error creating user' });
         return;

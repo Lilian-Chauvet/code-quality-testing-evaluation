@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { registerUser } from '../services/api';
 
-const Register = () => {
+const Register = ({ onLogin }) => {
   const [formData, setFormData] = useState({
     username: '',
     password: '',
@@ -16,6 +16,7 @@ const Register = () => {
     e.preventDefault();
     try {
       await registerUser(formData);
+      onLogin?.();
       navigate('/products');
     } catch (err) {
       setError(err.response?.data?.error || 'Registration failed');

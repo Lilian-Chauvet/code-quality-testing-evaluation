@@ -28,6 +28,9 @@ function App() {
     setIsAuthenticated(!!localStorage.getItem('token'));
   }, []);
 
+  // Pages that call the API need a token: send anonymous visitors to /login instead.
+  const protect = (element) => (isAuthenticated ? element : <Navigate to="/login" replace />);
+
   const routes = [
     { path: '/login', element: <Login /> },
     { path: '/register', element: <Register /> },
@@ -49,10 +52,10 @@ function App() {
           {isAuthenticated && <Navigation onLogout={refreshAuth} />}
           <Routes>
             <Route path="/login" element={<Login onLogin={refreshAuth} />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/users" element={<UserList />} />
-            <Route path="/products" element={<ProductList />} />
-            <Route path="/add-product" element={<AddProduct />} />
+            <Route path="/register" element={<Register onLogin={refreshAuth} />} />
+            <Route path="/users" element={protect(<UserList />)} />
+            <Route path="/products" element={protect(<ProductList />)} />
+            <Route path="/add-product" element={protect(<AddProduct />)} />
             <Route
               path="/"
               element={isAuthenticated ? <Navigate to="/products" replace /> : <Navigate to="/login" replace />}
