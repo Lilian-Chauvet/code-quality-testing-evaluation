@@ -3,56 +3,67 @@ import { useNavigate } from 'react-router-dom';
 import { createProduct } from '../services/api';
 
 const AddProduct = () => {
-  const [name, setName] = useState('')
-  const [price, setPrice] = useState('')
-  const [stock, setStock] = useState('')
-  const [error, setError] = useState('')
-  const navigate = useNavigate()
+  const [name, setName] = useState('');
+  const [price, setPrice] = useState('');
+  const [stock, setStock] = useState('');
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
 
-    if(!name || !price || !stock) {
-      setError('All fields are required!')
-      return
+    if (!name || !price || !stock) {
+      setError('All fields are required!');
+      return;
     }
 
     try {
       await createProduct({
         name,
         price: price,
-        stock: stock
-      })
-      navigate('/products')
+        stock: stock,
+      });
+      navigate('/products');
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to create product')
-      console.error('Error creating product:', err)
+      setError(err.response?.data?.error || 'Failed to create product');
+      console.error('Error creating product:', err);
     }
-  }
+  };
 
   return (
-    <div style={{
-      maxWidth: '400px',
-      margin: '0 auto',
-      padding: '20px',
-      boxShadow: '0 0 10px rgba(0,0,0,0.1)',
-      borderRadius: '8px',
-    }}>
-      <h2 style={{textAlign: 'center', marginBottom: '20px'}}>Add New Product</h2>
+    <div
+      style={{
+        maxWidth: '400px',
+        margin: '0 auto',
+        padding: '20px',
+        boxShadow: '0 0 10px rgba(0,0,0,0.1)',
+        borderRadius: '8px',
+      }}
+    >
+      <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Add New Product</h2>
 
-      {error && <div style={{
-        color: 'red',
-        marginBottom: '10px',
-        padding: '10px',
-        backgroundColor: '#ffebee',
-        borderRadius: '4px',
-      }}>{error}</div>}
+      {error && (
+        <div
+          style={{
+            color: 'red',
+            marginBottom: '10px',
+            padding: '10px',
+            backgroundColor: '#ffebee',
+            borderRadius: '4px',
+          }}
+        >
+          {error}
+        </div>
+      )}
 
-      <form onSubmit={handleSubmit} style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '15px',
-      }}>
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '15px',
+        }}
+      >
         <input
           type="text"
           placeholder="Product Name"
@@ -89,14 +100,14 @@ const AddProduct = () => {
           }}
         />
 
-        <div style={{display: 'flex', gap: '10px'}}>
+        <div style={{ display: 'flex', gap: '10px' }}>
           <button
             type="button"
             onClick={() => navigate('/products')}
             style={{
               flex: 1,
               padding: '10px',
-              backgroundColor: '#f44336',
+              backgroundColor: '#EA1A0B',
               color: 'white',
               border: 'none',
               borderRadius: '4px',
@@ -111,7 +122,7 @@ const AddProduct = () => {
             style={{
               flex: 1,
               padding: '10px',
-              backgroundColor: '#4CAF50',
+              backgroundColor: '#38853B',
               color: 'white',
               border: 'none',
               borderRadius: '4px',

@@ -12,25 +12,33 @@
     "dev": "concurrently \"npm run dev --workspace=backend\" \"npm run start --workspace=frontend\"",
     "test": "jest",
     "lint": "npm run lint --workspaces --if-present",
-    "prepare": "husky"
+    "prepare": "husky",
+    "lighthouse": "lighthouse http://localhost:3000/products --preset=desktop --chrome-flags=\"--headless\" --output html --output-path ./lighthouse-report.html --view"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.3",
-    "@commitlint/config-conventional": "^21.2.3",
+    "@commitlint/cli": "^18.6.1",
+    "@commitlint/config-conventional": "^18.6.3",
+    "@lhci/cli": "^0.15.1",
     "concurrently": "^8.2.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.6",
     "husky": "^9.1.7",
-    "jest": "^27.5.1",
-    "lint-staged": "^17.5.1",
+    "lighthouse": "^13.7.0",
+    "lint-staged": "^15.2.10",
     "prettier": "^3.9.7"
   },
   "lint-staged": {
-    "*.{js,ts,jsx,tsx}": [
+    "packages/frontend/**/*.{js,jsx}": [
       "eslint --fix",
-      "prettier --write"
+      "prettier --write",
+      "npm run test --workspace=frontend -- --watchAll=false --findRelatedTests"
     ],
-    "*.{json,css,md}": [
+    "packages/backend/**/*.js": [
+      "eslint --fix",
+      "prettier --write",
+      "npm test -- --runInBand --findRelatedTests --passWithNoTests"
+    ],
+    "**/*.{json,css,md}": [
       "prettier --write"
     ]
   }
