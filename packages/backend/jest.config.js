@@ -4,7 +4,7 @@ export default {
   collectCoverage: true,
 
   coverageThreshold: {
-    global: {
+    global: { 
       statements: 80,
       branches: 60,
       functions: 70,
