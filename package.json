@@ -10,7 +10,7 @@
     "format": "prettier --write .",
     "start": "concurrently \"npm run start --workspace=backend\" \"npm run start --workspace=frontend\"",
     "dev": "concurrently \"npm run dev --workspace=backend\" \"npm run start --workspace=frontend\"",
-    "test": "npm run test --workspaces --if-present",
+    "test": "jest",
     "lint": "npm run lint --workspaces --if-present",
     "prepare": "husky",
     "lighthouse": "lighthouse http://localhost:3000/products --preset=desktop --chrome-flags=\"--headless\" --output html --output-path ./lighthouse-report.html --view"
