@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { createProduct } from '../services/api';
 
@@ -9,7 +10,7 @@ const AddProduct = () => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!name || !price || !stock) {
@@ -20,12 +21,13 @@ const AddProduct = () => {
     try {
       await createProduct({
         name,
-        price: price,
-        stock: stock,
+        price: Number(price),
+        stock: Number(stock),
       });
       navigate('/products');
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to create product');
+      const serverMessage = axios.isAxiosError<{ error?: string }>(err) ? err.response?.data?.error : undefined;
+      setError(serverMessage || 'Failed to create product');
       console.error('Error creating product:', err);
     }
   };

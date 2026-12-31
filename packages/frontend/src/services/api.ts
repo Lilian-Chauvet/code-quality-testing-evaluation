@@ -1,30 +1,27 @@
 import axios from 'axios';
+import type { AuthResponse, LoginResponse, NewProduct, Product, PublicUser, UserInput } from '../types';
 
 const API_URL = 'http://localhost:3001/api';
 
-export const loginUser = async (username, password) => {
-  try {
-    const response = await axios.post(`${API_URL}/auth/login`, {
-      username,
-      password
-    });
-    localStorage.setItem('token', response.data.token);
-    localStorage.setItem('user', JSON.stringify(response.data.user));
-    return response.data;
-  } catch (error) {
-    throw error.response.data;
-  }
+export const loginUser = async (username: string, password: string) => {
+  const response = await axios.post<LoginResponse>(`${API_URL}/auth/login`, {
+    username,
+    password
+  });
+  localStorage.setItem('token', response.data.token);
+  localStorage.setItem('user', JSON.stringify(response.data.user));
+  return response.data;
 };
 
-export const registerUser = async (userData) => {
-  const response = await axios.post(`${API_URL}/auth/register`, userData);
+export const registerUser = async (userData: UserInput) => {
+  const response = await axios.post<AuthResponse>(`${API_URL}/auth/register`, userData);
   localStorage.setItem('token', response.data.token);
   return response.data;
 };
 
 export async function getUsers() {
   const token = localStorage.getItem('token');
-  return axios.get(`${API_URL}/auth/users`, {
+  return axios.get<PublicUser[]>(`${API_URL}/auth/users`, {
     headers: { Authorization: `Bearer ${token}` }
   }).then(response => response.data);
 }
@@ -32,7 +29,7 @@ export async function getUsers() {
 export const getProducts = async () => {
   try {
     const token = localStorage.getItem('token');
-    const response = await axios.get(`${API_URL}/products`, {
+    const response = await axios.get<{ data: Product[] }>(`${API_URL}/products`, {
       headers: { Authorization: `Bearer ${token}` }
     });
 
@@ -71,7 +68,7 @@ export const getProducts = async () => {
   }
 };
 
-export const createProduct = async (productData) => {
+export const createProduct = async (productData: NewProduct) => {
   const token = localStorage.getItem('token');
   const response = await axios.post(`${API_URL}/products`, productData, {
     headers: { Authorization: `Bearer ${token}` }

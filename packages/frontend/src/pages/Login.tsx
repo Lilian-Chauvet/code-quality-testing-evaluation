@@ -1,21 +1,27 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import { loginUser } from '../services/api';
 
-const Login = ({ onLogin }) => {
+interface LoginProps {
+  onLogin: () => void;
+}
+
+const Login = ({ onLogin }: LoginProps) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       await loginUser(username, password);
       onLogin();
       navigate('/products');
     } catch (err) {
-      setError(err.error || 'An error occurred');
+      const serverMessage = axios.isAxiosError<{ error?: string }>(err) ? err.response?.data?.error : undefined;
+      setError(serverMessage || 'An error occurred');
     }
   };
 

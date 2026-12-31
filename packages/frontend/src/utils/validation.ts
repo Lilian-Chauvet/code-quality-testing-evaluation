@@ -1,9 +1,14 @@
-export const validateEmail = (email) => {
+import { Product, UserInput } from "../types"
+
+type FieldErrors<T> = Partial<Record<keyof T, string>>
+
+
+export const validateEmail = (email: string) => {
   const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
   return re.test(email)
 }
 
-export const validatePassword = (password) => {
+export const validatePassword = (password: string) => {
   let errors = []
 
   if (password.length < 8) errors.push('Password must be at least 8 characters')
@@ -17,8 +22,8 @@ export const validatePassword = (password) => {
   }
 }
 
-export const validateUser = (user) => {
-  const errors = {}
+export const validateUser = (user: UserInput) => {
+  const errors: Omit<FieldErrors<UserInput>, 'password'> & { password?: string | string[] } = {}
 
   if (!user.firstname) errors.firstname = 'First name is required'
   if (!user.lastname) errors.lastname = 'Last name is required'
@@ -40,9 +45,9 @@ export const validateUser = (user) => {
   }
 }
 
-export const validateProduct = (product) => {
+export const validateProduct = (product: Product) => {
   let valid = true
-  let errors = {}
+  const errors: Omit<FieldErrors<Product>, 'stock'> & { stock?: string[] } = {}
 
   if (!product.name || product.name.trim() === '') {
     valid = false

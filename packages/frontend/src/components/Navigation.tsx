@@ -1,11 +1,16 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { logout } from '../services/api';
+import type { AuthUser } from '../types';
 
-const Navigation = ({ onLogout }) => {
+interface NavigationProps {
+  onLogout: () => void;
+}
+
+const Navigation = ({ onLogout }: NavigationProps) => {
   const navigate = useNavigate();
 
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const user: Partial<AuthUser> = JSON.parse(localStorage.getItem('user') || '{}');
 
   const handleLogout = () => {
     logout();

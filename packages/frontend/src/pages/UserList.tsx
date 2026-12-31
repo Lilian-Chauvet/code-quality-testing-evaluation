@@ -1,32 +1,49 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { getUsers } from '../services/api';
+import type { PublicUser } from '../types';
+
+interface DisplayUser extends PublicUser {
+  searchableText: string;
+  joinedDate: Date;
+  joinedCategory: 'new' | 'recent' | 'old';
+  fullName: string;
+  initials: string;
+}
+
+type SortField = 'name' | 'username' | 'joined';
+type SortDirection = 'asc' | 'desc';
 
 const UserList = () => {
-  const [users, setUsers] = useState([]);
-  const [error, setError] = useState(null);
+  const [users, setUsers] = useState<DisplayUser[]>([]);
+  const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [joinedFilter, setJoinedFilter] = useState('');
-  const [sortField, setSortField] = useState('name');
-  const [sortDirection, setSortDirection] = useState('asc');
+  const [sortField, setSortField] = useState<SortField>('name');
+  const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
 
   useEffect(() => {
     const fetchUsers = async () => {
       try {
         const data = await getUsers();
-        const processedUsers = data.map((user) => ({
+        const processedUsers = data.map((user): DisplayUser => {
+          const firstname = user.firstname ?? '';
+          const lastname = user.lastname ?? '';
+
+          return {
           ...user,
-          searchableText: `${user.firstname.toLowerCase()} ${user.lastname.toLowerCase()} ${user.username.toLowerCase()}`,
+          searchableText: `${firstname} ${lastname} ${user.username}`.toLowerCase(),
           joinedDate: new Date(user.created_at),
           joinedCategory: (() => {
             const created = new Date(user.created_at);
             const now = new Date();
-            const diffTime = Math.abs(now - created);
+            const diffTime = Math.abs(now.getTime() - created.getTime());
             const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
             return diffDays < 7 ? 'new' : diffDays < 30 ? 'recent' : 'old';
           })(),
-          fullName: `${user.firstname} ${user.lastname}`,
-          initials: `${user.firstname.charAt(0)}${user.lastname.charAt(0)}`,
-        }));
+          fullName: `${firstname} ${lastname}`,
+          initials: `${firstname.charAt(0)}${lastname.charAt(0)}`,
+          };
+        });
         setUsers(processedUsers);
       } catch (err) {
         setError('Failed to load users');
@@ -36,7 +53,7 @@ const UserList = () => {
     fetchUsers();
   }, []);
 
-  const searchUsers = useCallback((user, term) => {
+  const searchUsers = useCallback((user: DisplayUser, term: string) => {
     if (!term) return true;
 
     const searchWords = term.toLowerCase().split(' ');
@@ -49,24 +66,19 @@ const UserList = () => {
     ];
 
     return searchWords.every((word) => {
-      const searchOptions = searchFields.map((field) => ({
-        field,
-        weight: field === user.searchableText ? 2 : 1,
-      }));
-
-      return searchOptions.some((option) => {
-        const words = option.field.split(' ');
+      return searchFields.some((field) => {
+        const words = field.split(' ');
         return words.some((fieldWord) => {
           const normalizedFieldWord = fieldWord.trim().toLowerCase();
           const normalizedSearchWord = word.trim().toLowerCase();
 
           if (normalizedFieldWord.includes(normalizedSearchWord)) {
-            return true * option.weight;
+            return true;
           }
 
-          const matrix = Array(normalizedFieldWord.length + 1)
-            .fill(null)
-            .map(() => Array(normalizedSearchWord.length + 1).fill(null));
+          const matrix = Array.from({ length: normalizedFieldWord.length + 1 }, () =>
+            Array<number>(normalizedSearchWord.length + 1).fill(0),
+          );
 
           for (let i = 0; i <= normalizedFieldWord.length; i++) {
             matrix[i][0] = i;
@@ -91,8 +103,9 @@ const UserList = () => {
   }, []);
 
   const sortUsers = useCallback(
-    (a, b) => {
-      let compareValueA, compareValueB;
+    (a: DisplayUser, b: DisplayUser) => {
+      let compareValueA: string | number;
+      let compareValueB: string | number;
 
       switch (sortField) {
         case 'name':
@@ -107,9 +120,6 @@ const UserList = () => {
           compareValueA = new Date(a.created_at).getTime();
           compareValueB = new Date(b.created_at).getTime();
           break;
-        default:
-          compareValueA = a[sortField];
-          compareValueB = b[sortField];
       }
 
       if (sortDirection === 'asc') {
@@ -130,7 +140,7 @@ const UserList = () => {
         if (joinedFilter) {
           const now = new Date();
           const userDate = new Date(user.created_at);
-          const diffTime = Math.abs(now - userDate);
+          const diffTime = Math.abs(now.getTime() - userDate.getTime());
           const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
           switch (joinedFilter) {
@@ -196,7 +206,7 @@ const UserList = () => {
         <select
           aria-label="Sort by name"
           value={sortField}
-          onChange={(e) => setSortField(e.target.value)}
+          onChange={(e) => setSortField(e.target.value as SortField)}
           style={{
             padding: '8px',
             borderRadius: '4px',

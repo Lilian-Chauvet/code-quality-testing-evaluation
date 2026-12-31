@@ -6,6 +6,24 @@ import moment from 'moment';
 import 'moment/locale/fr';
 import 'moment/locale/es';
 import 'moment/locale/de';
+import type { Metric } from 'web-vitals';
+
+declare global {
+  interface Window {
+    _: typeof _;
+    moment: typeof moment;
+    APP_VERSION: string;
+    DEBUG: boolean;
+    API_URL: string;
+  }
+
+  // Hot module replacement, injected by webpack in development.
+  namespace NodeJS {
+    interface Module {
+      hot?: { accept: (path: string, callback: () => void) => void };
+    }
+  }
+}
 
 window._ = _;
 window.moment = moment;
@@ -85,7 +103,7 @@ window.addEventListener('error', (event) => {
 });
 
 if (isDev) {
-  const reportWebVitals = (metric) => {
+  const reportWebVitals = (metric: Metric) => {
     console.log(metric);
   };
 

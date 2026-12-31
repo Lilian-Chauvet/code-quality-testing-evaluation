@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import { registerUser } from '../services/api';
+import type { UserInput } from '../types';
 
-const Register = ({ onLogin }) => {
-  const [formData, setFormData] = useState({
+interface RegisterProps {
+  onLogin?: () => void;
+}
+
+const Register = ({ onLogin }: RegisterProps) => {
+  const [formData, setFormData] = useState<UserInput>({
     username: '',
     password: '',
     firstname: '',
@@ -12,18 +18,19 @@ const Register = ({ onLogin }) => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       await registerUser(formData);
       onLogin?.();
       navigate('/products');
     } catch (err) {
-      setError(err.response?.data?.error || 'Registration failed');
+      const serverMessage = axios.isAxiosError<{ error?: string }>(err) ? err.response?.data?.error : undefined;
+      setError(serverMessage || 'Registration failed');
     }
   };
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };

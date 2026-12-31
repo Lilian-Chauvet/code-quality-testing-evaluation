@@ -29,15 +29,7 @@ function App() {
   }, []);
 
   // Pages that call the API need a token: send anonymous visitors to /login instead.
-  const protect = (element) => (isAuthenticated ? element : <Navigate to="/login" replace />);
-
-  const routes = [
-    { path: '/login', element: <Login /> },
-    { path: '/register', element: <Register /> },
-    { path: '/users', element: <UserList /> },
-    { path: '/products', element: <ProductList /> },
-    { path: '/add-product', element: <AddProduct /> },
-  ];
+  const protect = (element: React.ReactElement) => (isAuthenticated ? element : <Navigate to="/login" replace />);
 
   return (
     <BrowserRouter>

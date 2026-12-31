@@ -1,10 +1,17 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { getProducts } from '../services/api';
+import type { Product } from '../types';
+
+interface DisplayProduct extends Product {
+  searchableText: string;
+  priceCategory: 'cheap' | 'medium' | 'expensive';
+  stockStatus: 'out' | 'low' | 'available';
+}
 
 const ProductList = () => {
-  const [products, setProducts] = useState([]);
-  const [error, setError] = useState(null);
+  const [products, setProducts] = useState<DisplayProduct[]>([]);
+  const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [priceFilter, setPriceFilter] = useState('');
   const [stockFilter, setStockFilter] = useState('');
@@ -13,7 +20,7 @@ const ProductList = () => {
     const fetchProducts = async () => {
       try {
         const data = await getProducts();
-        const processedData = data.map((item) => ({
+        const processedData = data.map((item): DisplayProduct => ({
           ...item,
           searchableText: `${item.name.toLowerCase()} ${item.price} ${item.stock}`,
           priceCategory: item.price < 50 ? 'cheap' : item.price < 100 ? 'medium' : 'expensive',
@@ -42,9 +49,9 @@ const ProductList = () => {
           const normalizedSearch = searchWord.toLowerCase().trim();
 
           // Levenshtein distance calculation for fuzzy matching
-          const distance = Array(normalizedWord.length + 1)
-            .fill(null)
-            .map(() => Array(normalizedSearch.length + 1).fill(null));
+          const distance = Array.from({ length: normalizedWord.length + 1 }, () =>
+            Array<number>(normalizedSearch.length + 1).fill(0),
+          );
 
           for (let i = 0; i <= normalizedWord.length; i++) {
             distance[i][0] = i;
@@ -71,7 +78,7 @@ const ProductList = () => {
     const priceFiltered = searchFiltered.filter((product) => {
       if (!priceFilter) return true;
 
-      const price = parseFloat(product.price);
+      const { price } = product;
       switch (priceFilter) {
         case 'low':
           return price < 50 && product.priceCategory === 'cheap';
@@ -87,7 +94,7 @@ const ProductList = () => {
     return priceFiltered.filter((product) => {
       if (!stockFilter) return true;
 
-      const stockNum = parseInt(product.stock);
+      const stockNum = product.stock;
 
       switch (stockFilter) {
         case 'out':

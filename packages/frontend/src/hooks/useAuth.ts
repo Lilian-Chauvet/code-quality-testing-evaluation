@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { AuthUser } from '../types'
 
 export const useAuth = () => {
-  const [user, setUser] = useState(null)
+  const [user, setUser] = useState<AuthUser | null>(null)
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
 
@@ -16,7 +17,7 @@ export const useAuth = () => {
     setLoading(false)
   }, [])
 
-  const login = (token, userData) => {
+  const login = (token: string, userData: AuthUser) => {
     try {
       localStorage.setItem('token', token)
       localStorage.setItem('user', JSON.stringify(userData))
